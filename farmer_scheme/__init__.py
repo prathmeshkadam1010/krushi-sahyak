@@ -1,0 +1,1 @@
+# Farmer Scheme Django Project

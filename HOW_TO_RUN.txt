@@ -1,0 +1,26 @@
+==============================================
+HOW TO RUN YOUR WEBSITE
+==============================================
+
+STEP 1: Open Command Prompt
+- Press Windows + R
+- Type "cmd" 
+- Press Enter
+
+STEP 2: Go to Project Folder
+- Type: cd c:\Users\Prath\Desktop\farmer-scheme-app\black box
+- Press Enter
+
+STEP 3: Run These Commands
+- Type: python manage.py migrate
+- Press Enter
+- Type: python manage.py runserver 0.0.0.0:8000
+- Press Enter
+
+STEP 4: Open Your Browser
+- For Laptop: http://localhost:8000
+- For Mobile: http://10.115.220.85:8000
+
+IMPORTANT: Keep the Command Prompt window open while using the website!
+
+==============================================

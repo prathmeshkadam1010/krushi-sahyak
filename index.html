@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krushi Sahayak - Government Agriculture Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --primary-dark: #3d6149;
+            --secondary: #d4a574;
+            --accent: #2d5a3d;
+            --bg: #faf8f3;
+            --card-bg: #ffffff;
+            --text-primary: #2c3e2d;
+            --text-secondary: #5a6b5a;
+            --success: #5a9a5a;
+            --warning: #c4924a;
+            --error: #c25450;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(45, 90, 61, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #c49464 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+         nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.95);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .lang-toggle {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .settings-container {
+            position: relative;
+        }
+
+        .settings-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            min-width: 180px;
+            z-index: 1001;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .settings-dropdown.active {
+            display: block;
+        }
+
+        .settings-header {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .language-options {
+            padding: 8px 12px 12px;
+        }
+
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .language-option:hover {
+            background: var(--bg);
+        }
+
+        .language-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        .language-option span {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Modern Agricultural Hero Section */
+        .hero {
+            margin-top: 72px;
+            padding: 0;
+            min-height: 85vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Farm landscape background */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                #87ceeb 0%, 
+                #a8d8ea 20%,
+                #b8e0b8 45%,
+                #7cb87c 70%,
+                #5a9a5a 100%
+            );
+            z-index: 0;
+        }
+
+        /* Sun */
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #fff9c4 0%, #ffeb99 40%, #ffd54f 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px 30px rgba(255, 235, 153, 0.6),
+                        0 0 100px 60px rgba(255, 213, 79, 0.3);
+        }
+
+        /* Clouds */
+        .clouds {
+            position: absolute;
+            top: 5%;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            filter: blur(2px);
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 10%;
+            left: 10%;
+            animation: float-cloud 25s ease-in-out infinite;
+        }
+
+        .cloud-1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 20px;
+        }
+
+        .cloud-1::after {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 45px;
+        }
+
+        .cloud-2 {
+            width: 100px;
+            height: 35px;
+            top: 5%;
+            left: 40%;
+            animation: float-cloud 30s ease-in-out infinite 5s;
+        }
+
+        .cloud-2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        .cloud-2::after {
+            width: 55px;
+            height: 55px;
+            top: -28px;
+            left: 40px;
+        }
+
+        .cloud-3 {
+            width: 90px;
+            height: 30px;
+            top: 15%;
+            right: 25%;
+            animation: float-cloud 28s ease-in-out infinite 10s;
+        }
+
+        .cloud-3::before {
+            width: 35px;
+            height: 35px;
+            top: -18px;
+            left: 12px;
+        }
+
+        .cloud-3::after {
+            width: 48px;
+            height: 48px;
+            top: -24px;
+            left: 35px;
+        }
+
+        @keyframes float-cloud {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        /* Wind turbines */
+        .wind-turbines {
+            position: absolute;
+            top: 18%;
+            right: 8%;
+            z-index: 1;
+        }
+
+        .turbine {
+            position: relative;
+            width: 30px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .turbine-pole {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100px;
+            background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 100%);
+            border-radius: 2px;
+        }
+
+        .turbine-blades {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            animation: spin 4s linear infinite;
+        }
+
+        .turbine-blades::before, .turbine-blades::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(90deg, #f5f5f5 0%, #ffffff 50%, #e0e0e0 100%);
+            border-radius: 4px;
+            left: 50%;
+            transform-origin: center top;
+        }
+
+        .turbine-blades::before {
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        .turbine-blades::after {
+            transform: translateX(-50%) rotate(120deg);
+        }
+
+        .turbine-blades span {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(90deg, #f5f5f5 0%, #ffffff 50%, #e0e0e0 100%);
+            border-radius: 4px;
+            left: 50%;
+            transform: translateX(-50%) rotate(240deg);
+            transform-origin: center top;
+        }
+
+        @keyframes spin {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        /* Farm fields */
+        .farm-fields {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            z-index: 1;
+        }
+
+        .field-row {
+            position: absolute;
+            width: 100%;
+        }
+
+        .field-1 {
+            bottom: 30%;
+            height: 25%;
+            background: linear-gradient(180deg, #6eb86e 0%, #4a8a4a 100%);
+        }
+
+        .field-2 {
+            bottom: 10%;
+            height: 22%;
+            background: linear-gradient(180deg, #7cc67c 0%, #5a9a5a 100%);
+        }
+
+        .field-3 {
+            bottom: 0;
+            height: 12%;
+            background: linear-gradient(180deg, #8fd88f 0%, #6ab86a 100%);
+        }
+
+        /* Crop lines */
+        .field-1::before, .field-2::before, .field-3::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 15px 0 rgba(255,255,255,0.3),
+                        0 30px 0 rgba(255,255,255,0.3),
+                        0 45px 0 rgba(255,255,255,0.3),
+                        0 60px 0 rgba(255,255,255,0.3);
+        }
+
+        /* Farmhouse */
+        .farmhouse {
+            position: absolute;
+            bottom: 28%;
+            left: 8%;
+            z-index: 2;
+        }
+
+        .house-body {
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(180deg, #f5e6d3 0%, #e8d4bc 100%);
+            border-radius: 3px 3px 0 0;
+            position: relative;
+        }
+
+        .house-roof {
+            position: absolute;
+            top: -25px;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 30px solid #8b5a2b;
+        }
+
+        .house-window {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #87ceeb;
+            border-radius: 2px;
+            top: 12px;
+        }
+
+        .house-window:first-of-type {
+            left: 12px;
+        }
+
+        .house-window:last-of-type {
+            right: 12px;
+        }
+
+        .house-door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: #6b4423;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Water tank tower */
+        .water-tower {
+            position: absolute;
+            bottom: 35%;
+            left: 25%;
+            z-index: 1;
+        }
+
+        .tower-pole {
+            width: 8px;
+            height: 70px;
+            background: linear-gradient(90deg, #a0a0a0 0%, #c0c0c0 50%, #909090 100%);
+            margin: 0 auto;
+        }
+
+        .tower-tank {
+            width: 40px;
+            height: 25px;
+            background: linear-gradient(180deg, #d0d0d0 0%, #a8a8a8 100%);
+            border-radius: 3px 3px 0 0;
+            position: relative;
+            margin-bottom: -5px;
+        }
+
+        .tower-tank::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Trees/bushes */
+        .trees {
+            position: absolute;
+            bottom: 8%;
+            left: 0;
+            width: 100%;
+            height: 15%;
+            z-index: 2;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .tree-1 { left: 5%; }
+        .tree-2 { left: 18%; }
+        .tree-3 { right: 12%; }
+        .tree-4 { right: 3%; }
+
+        .tree-trunk {
+            width: 8px;
+            height: 25px;
+            background: #5d4037;
+            margin: 0 auto;
+        }
+
+        .tree foliage {
+            width: 30px;
+            height: 35px;
+            background: radial-gradient(ellipse at center, #4a7c59 0%, #2d5a3d 100%);
+            border-radius: 50%;
+            display: block;
+            margin-bottom: -15px;
+        }
+
+        /* Gradient overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(200, 230, 201, 0.3) 0%, 
+                rgba(250, 248, 243, 0.2) 40%,
+                rgba(250, 248, 243, 0.4) 100%
+            );
+            z-index: 3;
+        }
+
+        /* Glassmorphism effect */
+        .hero-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(255,255,255,0.15) 0%, 
+                rgba(255,255,255,0.05) 100%
+            );
+            backdrop-filter: blur(3px);
+            z-index: 4;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            padding: 100px 32px 80px;
+        }
+
+        .hero h1 {
+            color: #1a3d1a;
+            font-size: 2.8rem;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            color: #2c4a2c;
+            font-size: 1.15rem;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            text-shadow: 0 1px 5px rgba(255,255,255,0.6);
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 6px;
+            display: flex;
+            max-width: 580px;
+            margin: 0 auto 28px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1),
+                        inset 0 1px 0 rgba(255,255,255,0.5);
+            animation: fadeInUp 0.8s ease 0.4s both;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 14px 22px;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.4);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .quick-btn {
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--primary-dark);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .quick-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        section {
+            padding: 56px 28px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .schemes-categories {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .scheme-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .scheme-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .scheme-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .scheme-card p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .eligibility-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary-dark);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .scheme-benefits {
+            margin-bottom: 14px;
+        }
+
+        .scheme-benefits li {
+            list-style: none;
+            padding: 3px 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scheme-benefits li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .scheme-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .scheme-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        #eligibility {
+            background: linear-gradient(180deg, var(--bg) 0%, #e8f5e9 100%);
+        }
+
+        .eligibility-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .eligibility-form {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .eligibility-form h3 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group .radio-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .form-group .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .form-group .radio-option input {
+            width: auto;
+        }
+
+        .form-group .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .form-group .checkbox-option input {
+            width: auto;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: var(--error);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 14px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(74, 124, 89, 0.4);
+        }
+
+        .eligibility-results {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            min-height: 380px;
+        }
+
+        .eligibility-results h3 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .result-item {
+            background: var(--bg);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            border-left: 4px solid var(--success);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow);
+        }
+
+        .match-percentage {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-item h4 {
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .result-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 36px;
+            color: var(--text-secondary);
+        }
+
+        .no-results-icon {
+            font-size: 44px;
+            margin-bottom: 14px;
+        }
+
+        #market-rates {
+            background: var(--card-bg);
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .rate-card {
+            background: var(--bg);
+            padding: 22px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .rate-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .rate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .rate-commodity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rate-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .rate-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .rate-unit {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .rate-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+
+        .rate-trend.up { color: var(--success); }
+        .rate-trend.down { color: var(--error); }
+
+        .rate-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .rate-price span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .rate-previous {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .rate-update {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        .msp-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        #notifications {
+            background: linear-gradient(180deg, #fff8e1 0%, var(--bg) 100%);
+        }
+
+        .notifications-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .notification-card {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary);
+            cursor: pointer;
+        }
+
+        .notification-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .notification-card.unread {
+            border-left-color: var(--error);
+            background: #fff8e1;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .notification-date {
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .notification-type {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .notification-type.new { background: #e8f5e9; color: var(--primary-dark); }
+        .notification-type.update { background: #e3f2fd; color: #1976D2; }
+        .notification-type.alert { background: #ffebee; color: var(--error); }
+
+        .notification-card h4 {
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .notification-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .mark-read-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+
+        .mark-read-btn:hover { color: var(--primary); }
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 40px 28px 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 28px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            right: 28px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            padding: 14px 22px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error { border-left-color: var(--error); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 1024px) {
+            .eligibility-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 12px 16px; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .hero { min-height: 75vh; }
+            .hero h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .search-box { flex-direction: column; border-radius: 16px; }
+            .search-box input { border-radius: 16px; }
+            .search-box button { border-radius: 16px; }
+            section { padding: 40px 16px; }
+            .section-header h2 { font-size: 1.6rem; }
+            .schemes-grid, .notifications-container, .market-grid { grid-template-columns: 1fr; }
+            .toast-container { right: 14px; left: 14px; }
+        }
+
+        .nav-links.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: var(--primary-dark);
+            padding: 20px;
+            gap: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 14px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-content h3 { color: var(--primary-dark); margin-bottom: 14px; }
+        .modal-content h4 { color: var(--text-primary); margin: 14px 0 6px; }
+        .modal-content p, .modal-content li { color: var(--text-secondary); margin-bottom: 6px; }
+        .modal-content ul { padding-left: 18px; }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .modal-btn:hover { background: var(--primary-dark); }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 36px;
+        }
+
+        .loading-spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">🌾</div>
+            <div>
+                <div class="logo-text">Krushi Sahayak</div>
+                <div class="logo-subtitle">Agriculture Portal</div>
+            </div>
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-en="Home" data-hi="होम" data-mr="होम">Home</a></li>
+                <li><a href="#schemes" data-en="Schemes" data-hi="योजनाएं" data-mr="योजना">Schemes</a></li>
+                <li><a href="#eligibility" data-en="Eligibility" data-hi="पात्रता" data-mr="पात्रता">Eligibility</a></li>
+                <li><a href="#market-rates" data-en="Market Rates" data-hi="बाज़ार भाव" data-mr="बाजार भाव">Market Rates</a></li>
+                <li><a href="#weather" data-en="Weather" data-hi="मौसम" data-mr="हवामान">Weather</a></li>
+                <li><a href="#notifications" data-en="Notifications" data-hi="सूचनाएं" data-mr="सूचना">Notifications</a></li>
+            </ul>
+            <div class="settings-container">
+                <button class="lang-toggle" id="langToggle" onclick="toggleSettings()">
+                    <span id="currentLangText">EN</span> ▼
+                </button>
+                <div class="settings-dropdown" id="settingsDropdown">
+                    <div class="settings-header">Select Language / भाषा चुनें</div>
+                    <div class="language-options">
+                        <label class="language-option">
+                            <input type="radio" name="language" value="en" onchange="changeLanguage('en')">
+                            <span>English</span>
+                        </label>
+                        <label class="language-option">
+                            <input type="radio" name="language" value="hi" onchange="changeLanguage('hi')">
+                            <span>हिंदी (Hindi)</span>
+                        </label>
+                        <label class="language-option">
+                            <input type="radio" name="language" value="mr" onchange="changeLanguage('mr')">
+                            <span>मराठी (Marathi)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <!-- Sky and clouds -->
+            <div class="clouds">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+            
+            <!-- Wind turbines -->
+            <div class="wind-turbines">
+                <div class="turbine">
+                    <div class="turbine-blades"><span></span></div>
+                    <div class="turbine-pole"></div>
+                </div>
+                <div class="turbine">
+                    <div class="turbine-blades"><span></span></div>
+                    <div class="turbine-pole"></div>
+                </div>
+            </div>
+            
+            <!-- Farm fields -->
+            <div class="farm-fields">
+                <div class="field-row field-1"></div>
+                <div class="field-row field-2"></div>
+                <div class="field-row field-3"></div>
+            </div>
+            
+            <!-- Farmhouse -->
+            <div class="farmhouse">
+                <div class="house-roof"></div>
+                <div class="house-body">
+                    <div class="house-window"></div>
+                    <div class="house-window"></div>
+                    <div class="house-door"></div>
+                </div>
+            </div>
+            
+            <!-- Water tower -->
+            <div class="water-tower">
+                <div class="tower-tank"></div>
+                <div class="tower-pole"></div>
+            </div>
+            
+            <!-- Trees -->
+            <div class="trees">
+                <div class="tree tree-1">
+                    <div class="tree foliage"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+                <div class="tree tree-2">
+                    <div class="tree foliage"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+                <div class="tree tree-3">
+                    <div class="tree foliage"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+                <div class="tree tree-4">
+                    <div class="tree foliage"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlays -->
+        <div class="hero-overlay"></div>
+        <div class="hero-glass"></div>
+        
+        <div class="hero-content">
+            <h1 data-en="Government Schemes for Farmers" data-hi="किसानों के लिए सरकारी योजनाएं" data-mr="शेतकऱ्यांसाठी सरकारी योजना">Government Schemes for Farmers</h1>
+            <p class="hero-subtitle" data-en="Access government schemes, check eligibility, get market rates, and stay updated - all in one place." data-hi="सरकारी योजनाओं तक पहुंचें, पात्रता जांचें, बाज़ार भाव प्राप्त करें और अपडेट रहें - एक ही जगह।" data-mr="सरकारी योजनांमध्ये प्रवेश करा, पात्रता तपासा, बाजारभाव मिळवा आणि अपडेटेड राहा - एकाच ठिकाणी.">Access government schemes, check eligibility, get market rates, and stay updated - all in one place.</p>
+            
+            <div class="search-box">
+                <input type="text" id="schemeSearch" data-en-placeholder="Search for schemes..." data-hi-placeholder="योजनाएं खोजें..." data-mr-placeholder="योजना शोधा..." placeholder="Search for schemes...">
+                <button onclick="searchSchemes()" data-en="Search" data-hi="खोजें" data-mr="शोधा">Search</button>
+            </div>
+
+            <div class="quick-actions">
+                <a href="#eligibility" class="quick-btn" data-en="Check Eligibility" data-hi="पात्रता जांचें" data-mr="पात्रता तपासा">Check Eligibility</a>
+                <a href="#schemes" class="quick-btn" data-en="View All Schemes" data-hi="सभी योजनाएं देखें" data-mr="सर्व योजना पहा">View All Schemes</a>
+                <a href="#market-rates" class="quick-btn" data-en="Market Rates" data-hi="बाज़ार भाव" data-mr="बाजारभाव">Market Rates</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="schemes">
+        <div class="section-header">
+            <h2 data-en="Government Schemes for Farmers" data-hi="किसानों के लिए सरकारी योजनाएं" data-mr="शेतकऱ्यांसाठी सरकारी योजना">Government Schemes for Farmers</h2>
+            <p data-en="Explore various government schemes designed to support and empower farmers across India" data-hi="भारत भर के किसानों का समर्थन और सशक्त बनाने के लिए डिज़ाइन की गई विभिन्न सरकारी योजनाओं का अन्वेषण करें" data-mr="भारतभरातील शेतकऱ्यांना समर्थन आणि सशक्त करण्यासाठी डिझाइन केलेल्या विविध सरकारी योजनांचा शोध घ्या">Explore various government schemes designed to support and empower farmers across India</p>
+        </div>
+
+        <div class="schemes-categories" id="schemesCategories">
+            <button class="category-btn active" onclick="filterSchemes('all', event)" data-en="All Schemes" data-hi="सभी योजनाएं" data-mr="सर्व योजना">All Schemes</button>
+            <button class="category-btn" onclick="filterSchemes('pm-kisan', event)" data-en="PM-KISAN" data-hi="पीएम-किसान" data-mr="पीएम-किसान">PM-KISAN</button>
+            <button class="category-btn" onclick="filterSchemes('crop-insurance', event)" data-en="Crop Insurance" data-hi="फसल बीमा" data-mr="पीक विमा">Crop Insurance</button>
+            <button class="category-btn" onclick="filterSchemes('farm-loans', event)" data-en="Farm Loans" data-hi="खेती ऋण" data-mr="शेती कर्ज">Farm Loans</button>
+            <button class="category-btn" onclick="filterSchemes('subsidies', event)" data-en="Subsidies" data-hi="सब्सिडी" data-mr="सबसिडी">Subsidies</button>
+            <button class="category-btn" onclick="filterSchemes('storage', event)" data-en="Storage" data-hi="भंडारण" data-mr="साठवण">Storage</button>
+        </div>
+
+        <div class="schemes-grid" id="schemesGrid">
+            <div class="loading"><div class="loading-spinner"></div></div>
+        </div>
+    </section>
+
+    <section id="eligibility">
+        <div class="section-header">
+            <h2 data-en="Eligibility Checker" data-hi="पात्रता जांच">Eligibility Checker</h2>
+            <p data-en="Check which schemes you are eligible for based on your profile" data-hi="अपनी प्रोफ़ाइल के आधार पर जांचें कि आप कौन सी योजनाओं के लिए पात्र हैं">Check which schemes you are eligible for based on your profile</p>
+        </div>
+
+        <div class="eligibility-container">
+            <div class="eligibility-form">
+                <h3 data-en="Enter Your Details" data-hi="अपना विवरण दर्ज करें">Enter Your Details</h3>
+                
+                <div class="form-group">
+                    <label data-en="Select State" data-hi="राज्य चुनें">Select State</label>
+                    <select id="stateSelect">
+                        <option value="">-- Select State --</option>
+                    </select>
+                    <span class="error-message" data-en="Please select a state" data-hi="कृपया राज्य चुनें">Please select a state</span>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Category" data-hi="श्रेणी">Category</label>
+                    <select id="categorySelect">
+                        <option value="">-- Select Category --</option>
+                        <option value="general">General</option>
+                        <option value="obc">OBC</option>
+                        <option value="sc">SC</option>
+                        <option value="st">ST</option>
+                    </select>
+                    <span class="error-message" data-en="Please select a category" data-hi="कृपया श्रेणी चुनें">Please select a category</span>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Land Ownership (Acres)" data-hi="भूमि स्वामित्व (एकड़)">Land Ownership (Acres)</label>
+                    <input type="number" id="landInput" placeholder="Enter acres" min="0" step="0.1">
+                    <span class="error-message" data-en="Please enter valid land size" data-hi="कृपया वैध भूमि आकार दर्ज करें">Please enter valid land size</span>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Annual Income (₹)" data-hi="वार्षिक आय (₹)">Annual Income (₹)</label>
+                    <input type="number" id="incomeInput" placeholder="Enter annual income" min="0">
+                    <span class="error-message" data-en="Please enter valid income" data-hi="कृपया वैध आय दर्ज करें">Please enter valid income</span>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Farmer Type" data-hi="किसान प्रकार">Farmer Type</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="farmerType" value="marginal" checked>
+                            <span data-en="Marginal (< 1 acre)" data-hi="सीमांत (< 1 एकड़)">Marginal (< 1 acre)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="farmerType" value="small">
+                            <span data-en="Small (1-2 acres)" data-hi="छोटा (1-2 एकड़)">Small (1-2 acres)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="farmerType" value="large">
+                            <span data-en="Large (> 2 acres)" data-hi="बड़ा (> 2 एकड़)">Large (> 2 acres)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Special Conditions (Optional)" data-hi="विशेष शर्तें (वैकल्पिक)">Special Conditions (Optional)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="womanFarmer">
+                            <span data-en="Woman Farmer" data-hi="महिला किसान">Woman Farmer</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="bplCard">
+                            <span data-en="BPL Card Holder" data-hi="बीपीएल कार्ड धारक">BPL Card Holder</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="checkEligibility()" data-en="Check Eligibility" data-hi="पात्रता जांचें">Check Eligibility</button>
+            </div>
+
+            <div class="eligibility-results" id="eligibilityResults">
+                <h3 data-en="Your Eligible Schemes" data-hi="आपकी पात्र योजनाएं">Your Eligible Schemes</h3>
+                <div id="resultsContent">
+                    <div class="no-results">
+                        <div class="no-results-icon">📋</div>
+                        <p data-en="Fill in your details and click 'Check Eligibility' to see matching schemes" data-hi="मैचिंग योजनाएं देखने के लिए अपना विवरण भरें और 'पात्रता जांचें' पर क्लिक करें">Fill in your details and click 'Check Eligibility' to see matching schemes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="market-rates">
+        <div class="section-header">
+            <h2 data-en="Market Prices & MSP" data-hi="बाज़ार भाव और न्यूनतम समर्थन मूल्य">Market Prices & MSP</h2>
+            <p data-en="Get latest market prices and Minimum Support Prices for your produce" data-hi="अपनी उपज के लिए नवीनतम बाज़ार भाव और न्यूनतम समर्थन मूल्य प्राप्त करें">Get latest market prices and Minimum Support Prices for your produce</p>
+        </div>
+
+        <div class="market-grid" id="marketGrid">
+            <div class="loading"><div class="loading-spinner"></div></div>
+        </div>
+    </section>
+
+    <section id="weather">
+        <div class="section-header">
+            <h2 data-en="Weather Forecast" data-hi="मौसम पूर्वानुमान">Weather Forecast</h2>
+            <p data-en="Get current weather and forecasts for your region" data-hi="अपने क्षेत्र के लिए वर्तमान मौसम और पूर्वानुमान प्राप्त करें">Get current weather and forecasts for your region</p>
+        </div>
+
+        <div class="weather-search-box" style="display: flex; gap: 12px; max-width: 500px; margin: 0 auto 28px;">
+            <input type="text" id="weatherCity" placeholder="Enter city name..." style="flex: 1; padding: 12px 16px; border: 2px solid var(--primary); border-radius: 8px; font-size: 16px;">
+            <button onclick="fetchWeather()" style="padding: 12px 24px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Get Weather</button>
+        </div>
+
+        <div id="weatherContent" style="display: none;">
+            <div class="weather-current" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 32px; border-radius: 16px; text-align: center; margin-bottom: 24px;">
+                <h3 id="weatherCityName" style="font-size: 1.8rem; margin-bottom: 8px;">City Name</h3>
+                <div id="weatherIcon" style="font-size: 4rem; margin: 16px 0;">☀️</div>
+                <div id="weatherTemp" style="font-size: 3.5rem; font-weight: 700;">--°C</div>
+                <div id="weatherDesc" style="font-size: 1.2rem; margin-top: 8px;">Weather Description</div>
+                <div id="weatherDetails" style="display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap;">
+                    <div>💧 <span id="weatherHumidity">--</span>% Humidity</div>
+                    <div>💨 <span id="weatherWind">--</span> m/s Wind</div>
+                    <div>🌡️ <span id="weatherFeels">--</span>°C Feels Like</div>
+                </div>
+            </div>
+
+            <div class="weather-forecast" style="background: var(--card-bg); padding: 24px; border-radius: 16px; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 20px; color: var(--primary-dark);">5-Day Forecast</h3>
+                <div id="forecastGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px;"></div>
+            </div>
+        </div>
+
+        <div id="weatherLoading" class="loading" style="display: none;">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <div id="weatherError" class="no-results" style="display: block;">
+            <div class="no-results-icon">🌧️</div>
+            <p>Enter a city name to get weather information</p>
+        </div>
+    </section>
+
+    <section id="notifications">
+        <div class="section-header">
+            <h2 data-en="Latest Updates & Notifications" data-hi="नवीनतम अपडेट और सूचनाएं">Latest Updates & Notifications</h2>
+            <p data-en="Stay informed about new schemes, updates, and important announcements" data-hi="नई योजनाओं, अपडेट और महत्वपूर्ण घोषणाओं के बारे में सूचित रहें">Stay informed about new schemes, updates, and important announcements</p>
+        </div>
+
+        <div class="notifications-container" id="notificationsContainer">
+            <div class="loading"><div class="loading-spinner"></div></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-en="Krushi Sahayak" data-hi="कृषि सहायक">Krushi Sahayak</h4>
+                <p data-en="Empowering farmers with knowledge about government schemes and market information" data-hi="किसानों को सरकारी योजनाओं और बाज़ार जानकारी के बारे में जानकारी के साथ सशक्त बनाना">Empowering farmers with knowledge about government schemes and market information</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h4>
+                <a href="#home" data-en="Home" data-hi="होम">Home</a>
+                <a href="#schemes" data-en="Schemes" data-hi="योजनाएं">Schemes</a>
+                <a href="#eligibility" data-en="Eligibility" data-hi="पात्रता">Eligibility</a>
+                <a href="#market-rates" data-hi="बाज़ार भाव">Market Rates</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Important Links" data-hi="महत्वपूर्ण लिंक">Important Links</h4>
+                <a href="https://pmkisan.gov.in" target="_blank">PM-KISAN Portal</a>
+                <a href="https://agricoop.nic.in" target="_blank">Ministry of Agriculture</a>
+                <a href="https://fasal.gov.in" target="_blank">Fasal Bima Portal</a>
+                <a href="https://eNAM.gov.in" target="_blank">e-NAM</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Contact Us" data-hi="संपर्क करें">Contact Us</h4>
+                <p>📞 Helpline: 8317219837</p>
+                <p>📧 Email: prathmeshkpatil.1010@gmail.com</p>
+                <p>🏠 Address: Agriculture, Dist Parbhani, Sonpeth</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-en="© 2024 Krushi Sahayak. All rights reserved. This is an informational portal and not official government website." data-hi="© 2024 कृषि सहायक। सर्वाधिकार सुरक्षित। यह एक सूचनात्मक पोर्टल है और आधिकारिक सरकारी वेबसाइट नहीं है।">© 2024 Krushi Sahayak. All rights reserved. This is an informational portal and not official government website.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="modal" id="schemeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'en';
+        let schemesData = [];
+        let marketRatesData = [];
+        let notificationsData = [];
+        let currentFilter = 'all';
+        
+        const API_BASE_URL = '/api';
+
+        async function init() {
+            await loadStates();
+            await Promise.all([
+                fetchSchemes(),
+                fetchMarketRates(),
+                fetchNotifications()
+            ]);
+            setupEventListeners();
+            loadUserPreferences();
+        }
+
+        async function loadStates() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/states/`);
+                const states = await response.json();
+                const select = document.getElementById('stateSelect');
+                states.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.code;
+                    option.textContent = state.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading states:', error);
+                const defaultStates = [
+                    { code: 'up', name: 'Uttar Pradesh' },
+                    { code: 'mp', name: 'Madhya Pradesh' },
+                    { code: 'mh', name: 'Maharashtra' },
+                    { code: 'pb', name: 'Punjab' },
+                    { code: 'hr', name: 'Haryana' },
+                    { code: 'rj', name: 'Rajasthan' },
+                    { code: 'tn', name: 'Tamil Nadu' },
+                    { code: 'wb', name: 'West Bengal' },
+                    { code: 'gj', name: 'Gujarat' },
+                    { code: 'kn', name: 'Karnataka' }
+                ];
+                const select = document.getElementById('stateSelect');
+                defaultStates.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.code;
+                    option.textContent = state.name;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        async function fetchSchemes() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/schemes/?lang=${currentLanguage}`);
+                schemesData = await response.json();
+                renderSchemes(currentFilter);
+            } catch (error) {
+                console.error('Error fetching schemes:', error);
+                showSchemesError();
+            }
+        }
+
+        async function fetchMarketRates() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/market-rates/?lang=${currentLanguage}`);
+                marketRatesData = await response.json();
+                renderMarketRates();
+            } catch (error) {
+                console.error('Error fetching market rates:', error);
+                showMarketRatesError();
+            }
+        }
+
+        async function fetchNotifications() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/notifications/?lang=${currentLanguage}`);
+                notificationsData = await response.json();
+                renderNotifications();
+            } catch (error) {
+                console.error('Error fetching notifications:', error);
+                showNotificationsError();
+            }
+        }
+
+        function renderSchemes(filter = 'all') {
+            const grid = document.getElementById('schemesGrid');
+            const lang = currentLanguage;
+            
+            let filteredSchemes = schemesData;
+            if (filter !== 'all') {
+                filteredSchemes = schemesData.filter(s => s.category === filter);
+            }
+
+            if (!filteredSchemes || filteredSchemes.length === 0) {
+                grid.innerHTML = `<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">📭</div><p>${lang === 'en' ? 'No schemes available' : 'कोई योजना उपलब्ध नहीं'}</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = filteredSchemes.map(scheme => `
+                <div class="scheme-card" onclick="showSchemeDetails(${scheme.id})">
+                    <div class="scheme-icon">${scheme.icon || '💰'}</div>
+                    <h3>${scheme.name}</h3>
+                    <p>${scheme.description}</p>
+                    <span class="eligibility-badge">${scheme.eligibility}</span>
+                    <ul class="scheme-benefits">${(scheme.benefits || []).map(b => `<li>${b}</li>`).join('')}</ul>
+                    <button class="scheme-btn" onclick="event.stopPropagation(); showSchemeDetails(${scheme.id})">${lang === 'en' ? 'Learn More' : 'और जानें'} →</button>
+                </div>
+            `).join('');
+        }
+
+        function renderMarketRates() {
+            const grid = document.getElementById('marketGrid');
+            const lang = currentLanguage;
+            
+            if (!marketRatesData || marketRatesData.length === 0) {
+                grid.innerHTML = `<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">📊</div><p>${lang === 'en' ? 'No market rates available' : 'कोई बाज़ार भाव उपलब्ध नहीं'}</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = marketRatesData.map(rate => {
+                const current = parseFloat(rate.current_price);
+                const previous = parseFloat(rate.previous_price);
+                const change = previous > 0 ? ((current - previous) / previous * 100).toFixed(1) : 0;
+                const trendClass = current > previous ? 'up' : current < previous ? 'down' : 'stable';
+                const trendIcon = current > previous ? '↑' : current < previous ? '↓' : '→';
+                
+                return `
+                    <div class="rate-card">
+                        <div class="rate-header">
+                            <div class="rate-commodity">
+                                <div class="rate-icon">${rate.icon || '🌾'}</div>
+                                <div><div class="rate-name">${lang === 'en' ? rate.name : (rate.name_hi || rate.name)}</div><div class="rate-unit">per ${rate.unit}</div></div>
+                            </div>
+                            ${rate.msp > 0 ? '<span class="msp-badge">MSP</span>' : ''}
+                        </div>
+                        <div class="rate-price">₹${current.toLocaleString()}</div>
+                        <div class="rate-trend ${trendClass}">${trendIcon} ${Math.abs(change)}% ${lang === 'en' ? 'from yesterday' : 'कल से'}</div>
+                        <div class="rate-previous">${lang === 'en' ? 'Previous:' : 'पिछला:'} ₹${previous.toLocaleString()}</div>
+                        <div class="rate-update">${lang === 'en' ? 'Updated: Just now' : 'अपडेट: अभी'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notificationsContainer');
+            const lang = currentLanguage;
+            
+            if (!notificationsData || notificationsData.length === 0) {
+                container.innerHTML = `<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">🔔</div><p>${lang === 'en' ? 'No notifications' : 'कोई सूचना नहीं'}</p></div>`;
+                return;
+            }
+
+            container.innerHTML = notificationsData.map(notif => `
+                <div class="notification-card ${notif.is_read ? '' : 'unread'}" onclick="toggleNotification(${notif.id})">
+                    <div class="notification-header">
+                        <span class="notification-date">${formatDate(notif.date)}</span>
+                        <span class="notification-type ${notif.notification_type}">${notif.notification_type}</span>
+                    </div>
+                    <h4>${notif.title}</h4>
+                    <p>${notif.description}</p>
+                    <button class="mark-read-btn">${notif.is_read ? '' : (lang === 'en' ? 'Mark as read' : 'पढ़ा हुआ चिह्नित करें')}</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleSettings() {
+            const dropdown = document.getElementById('settingsDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const langCodes = { 'en': 'EN', 'hi': 'HI', 'mr': 'MR' };
+            document.getElementById('currentLangText').textContent = langCodes[lang] || 'EN';
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const translated = el.getAttribute('data-' + lang);
+                if (translated) el.textContent = translated;
+            });
+            document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+                const placeholder = el.getAttribute('data-' + lang + '-placeholder');
+                if (placeholder) el.placeholder = placeholder;
+            });
+            fetchSchemes();
+            fetchMarketRates();
+            fetchNotifications();
+            localStorage.setItem('language', currentLanguage);
+            document.getElementById('settingsDropdown').classList.remove('active');
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        async function showSchemeDetails(schemeId) {
+            const lang = currentLanguage;
+            try {
+                const response = await fetch(API_BASE_URL + '/schemes/' + schemeId + '/?lang=' + lang);
+                const scheme = await response.json();
+                
+                const modal = document.getElementById('schemeModal');
+                const modalBody = document.getElementById('modalBody');
+                
+                modalBody.innerHTML = `
+                    <div class="scheme-icon" style="width: 60px; height: 60px; font-size: 30px; margin-bottom: 16px;">${scheme.icon || '💰'}</div>
+                    <h3>${scheme.name}</h3>
+                    <p>${scheme.description}</p>
+                    <h4>${lang === 'en' ? 'Eligibility' : 'पात्रता'}</h4>
+                    <p>${scheme.eligibility}</p>
+                    <h4>${lang === 'en' ? 'Benefits' : 'लाभ'}</h4>
+                    <ul>${(scheme.benefits || []).map(b => '<li>' + b + '</li>').join('')}</ul>
+                    <h4>${lang === 'en' ? 'Documents Required' : 'आवश्यक दस्तावेज'}</h4>
+                    <ul>${(scheme.documents || []).map(d => '<li>' + d + '</li>').join('')}</ul>
+                    <h4>${lang === 'en' ? 'How to Apply' : 'आवेदन कैसे करें'}</h4>
+                    <p>${scheme.apply}</p>
+                    ${scheme.website ? '<a href="' + scheme.website + '" target="_blank" class="modal-btn">' + (lang === 'en' ? 'Visit Website' : 'वेबसाइट देखें') + '</a>' : ''}
+                `;
+                
+                modal.classList.add('active');
+            } catch (error) {
+                console.error('Error fetching scheme details:', error);
+                showToast(lang === 'en' ? 'Error loading scheme details' : 'योजना विवरण लोड करने में त्रुटि', true);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('schemeModal').classList.remove('active');
+        }
+
+        async function searchSchemes() {
+            const query = document.getElementById('schemeSearch').value.trim();
+            if (!query) {
+                renderSchemes(currentFilter);
+                return;
+            }
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/schemes/search/?q=' + encodeURIComponent(query) + '&lang=' + currentLanguage);
+                const results = await response.json();
+                
+                const grid = document.getElementById('schemesGrid');
+                const lang = currentLanguage;
+                
+                if (!results || results.length === 0) {
+                    grid.innerHTML = '<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">🔍</div><p>' + (lang === 'en' ? 'No schemes found' : 'कोई योजना नहीं मिली') + '</p></div>';
+                    return;
+                }
+                
+                grid.innerHTML = results.map(scheme => `
+                    <div class="scheme-card" onclick="showSchemeDetails(${scheme.id})">
+                        <div class="scheme-icon">${scheme.icon || '💰'}</div>
+                        <h3>${scheme.name}</h3>
+                        <p>${scheme.description}</p>
+                        <span class="eligibility-badge">${scheme.eligibility}</span>
+                        <ul class="scheme-benefits">${(scheme.benefits || []).map(b => '<li>' + b + '</li>').join('')}</ul>
+                        <button class="scheme-btn" onclick="event.stopPropagation(); showSchemeDetails(${scheme.id})">${lang === 'en' ? 'Learn More' : 'और जानें'} →</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error searching schemes:', error);
+                showSchemesError();
+            }
+        }
+
+        function filterSchemes(category, event) {
+            if (event) {
+                event.preventDefault();
+            }
+            currentFilter = category;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderSchemes(category);
+        }
+
+        async function checkEligibility() {
+            const state = document.getElementById('stateSelect').value;
+            const category = document.getElementById('categorySelect').value;
+            const land = parseFloat(document.getElementById('landInput').value) || 0;
+            const income = parseFloat(document.getElementById('incomeInput').value) || 0;
+            const farmerType = document.querySelector('input[name="farmerType"]:checked').value;
+            const womanFarmer = document.getElementById('womanFarmer').checked;
+            const bplCard = document.getElementById('bplCard').checked;
+            
+            let isValid = true;
+            
+            if (!state) {
+                document.getElementById('stateSelect').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('stateSelect').parentElement.classList.remove('error');
+            }
+            
+            if (!category) {
+                document.getElementById('categorySelect').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('categorySelect').parentElement.classList.remove('error');
+            }
+            
+            if (land <= 0) {
+                document.getElementById('landInput').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('landInput').parentElement.classList.remove('error');
+            }
+            
+            if (income <= 0) {
+                document.getElementById('incomeInput').parentElement.classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('incomeInput').parentElement.classList.remove('error');
+            }
+            
+            if (!isValid) return;
+            
+            const lang = currentLanguage;
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            
+            try {
+                const response = await fetch(API_BASE_URL + '/eligibility/check/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        state: state,
+                        category: category,
+                        land: land,
+                        income: income,
+                        farmer_type: farmerType,
+                        woman_farmer: womanFarmer,
+                        bpl_card: bplCard
+                    })
+                });
+                
+                const results = await response.json();
+                
+                if (!results || results.length === 0) {
+                    resultsContent.innerHTML = '<div class="no-results"><div class="no-results-icon">😔</div><p>' + (lang === 'en' ? 'No matching schemes found' : 'कोई मैचिंग योजना नहीं मिली') + '</p></div>';
+                    return;
+                }
+                
+                resultsContent.innerHTML = results.map(result => `
+                    <div class="result-item" onclick="showSchemeDetails(${result.scheme.id})">
+                        <span class="match-percentage">${result.match_percentage}% ${lang === 'en' ? 'Match' : 'मैच'}</span>
+                        <h4>${result.scheme.name}</h4>
+                        <p>${result.scheme.description.substring(0, 100)}...</p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error checking eligibility:', error);
+                resultsContent.innerHTML = '<div class="no-results"><div class="no-results-icon">⚠️</div><p>' + (lang === 'en' ? 'Error checking eligibility' : 'पात्रता जांच में त्रुटि') + '</p></div>';
+            }
+        }
+
+        function showSchemesError() {
+            const grid = document.getElementById('schemesGrid');
+            const lang = currentLanguage;
+            grid.innerHTML = '<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">⚠️</div><p>' + (lang === 'en' ? 'Error loading schemes. Make sure the server is running.' : 'योजनाएं लोड करने में त्रुटि। सुनिश्चित करें कि सर्वर चल रहा है।') + '</p></div>';
+        }
+
+        function showMarketRatesError() {
+            const grid = document.getElementById('marketGrid');
+            const lang = currentLanguage;
+            grid.innerHTML = '<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">⚠️</div><p>' + (lang === 'en' ? 'Error loading market rates' : 'बाज़ार भाव लोड करने में त्रुटि') + '</p></div>';
+        }
+
+        function showNotificationsError() {
+            const container = document.getElementById('notificationsContainer');
+            const lang = currentLanguage;
+            container.innerHTML = '<div class="no-results" style="grid-column: 1 / -1;"><div class="no-results-icon">⚠️</div><p>' + (lang === 'en' ? 'Error loading notifications' : 'सूचनाएं लोड करने में त्रुटि') + '</p></div>';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return date.toLocaleDateString(currentLanguage === 'hi' ? 'hi-IN' : currentLanguage === 'mr' ? 'mr-IN' : 'en-US', options);
+        }
+
+        async function toggleNotification(notifId) {
+            try {
+                await fetch(API_BASE_URL + '/notifications/' + notifId + '/read/', { method: 'POST' });
+                fetchNotifications();
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('schemeSearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchSchemes();
+            });
+            
+            document.getElementById('schemeModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('navLinks').classList.remove('active');
+                });
+            });
+            
+            document.addEventListener('click', function(e) {
+                const settingsContainer = document.querySelector('.settings-container');
+                const dropdown = document.getElementById('settingsDropdown');
+                if (settingsContainer && !settingsContainer.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+
+        function loadUserPreferences() {
+            const savedLang = localStorage.getItem('language');
+            if (savedLang) {
+                currentLanguage = savedLang;
+                document.getElementById('currentLangText').textContent = savedLang.toUpperCase();
+                document.querySelectorAll('[data-en]').forEach(el => {
+                    const translated = el.getAttribute('data-' + savedLang);
+                    if (translated) el.textContent = translated;
+                });
+                document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+                    const placeholder = el.getAttribute('data-' + savedLang + '-placeholder');
+                    if (placeholder) el.placeholder = placeholder;
+                });
+                const radio = document.querySelector('input[name="language"][value="' + savedLang + '"]');
+                if (radio) radio.checked = true;
+            } else {
+                const radio = document.querySelector('input[name="language"][value="en"]');
+                if (radio) radio.checked = true;
+            }
+        }
+
+        function showToast(message, isError) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + (isError ? 'error' : '');
+            toast.innerHTML = '<span>' + (isError ? '⚠️' : '✓') + '</span><span>' + message + '</span>';
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        async function fetchWeather() {
+            const city = document.getElementById('weatherCity').value.trim();
+            if (!city) {
+                showToast('Please enter a city name', true);
+                return;
+            }
+
+            document.getElementById('weatherLoading').style.display = 'flex';
+            document.getElementById('weatherContent').style.display = 'none';
+            document.getElementById('weatherError').style.display = 'none';
+
+            try {
+                const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+                const geoResponse = await fetch(geoUrl);
+                const geoData = await geoResponse.json();
+
+                if (!geoData.results || geoData.results.length === 0) {
+                    throw new Error('City not found');
+                }
+
+                const { latitude, longitude, name, country } = geoData.results[0];
+
+                const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
+                const weatherResponse = await fetch(weatherUrl);
+                const weatherData = await weatherResponse.json();
+
+                document.getElementById('weatherCityName').textContent = name + (country ? ', ' + country : '');
+                document.getElementById('weatherTemp').textContent = Math.round(weatherData.current.temperature_2m) + '°C';
+                document.getElementById('weatherHumidity').textContent = weatherData.current.relative_humidity_2m;
+                document.getElementById('weatherWind').textContent = weatherData.current.wind_speed_10m;
+                document.getElementById('weatherFeels').textContent = Math.round(weatherData.current.apparent_temperature);
+
+                const weatherCodes = {
+                    0: '☀️ Clear sky', 1: '🌤️ Mainly clear', 2: '⛅ Partly cloudy', 3: '☁️ Overcast',
+                    45: '🌫️ Fog', 48: '🌫️ Depositing rime fog', 51: '🌧️ Light drizzle',
+                    53: '🌧️ Moderate drizzle', 55: '🌧️ Dense drizzle', 61: '🌧️ Slight rain',
+                    63: '🌧️ Moderate rain', 65: '🌧️ Heavy rain', 71: '🌨️ Slight snow',
+                    73: '🌨️ Moderate snow', 75: '🌨️ Heavy snow', 80: '🌦️ Slight rain showers',
+                    81: '🌦️ Moderate rain showers', 82: '🌦️ Violent rain showers',
+                    95: '⛈️ Thunderstorm', 96: '⛈️ Thunderstorm with slight hail', 99: '⛈️ Thunderstorm with heavy hail'
+                };
+                document.getElementById('weatherIcon').textContent = weatherCodes[weatherData.current.weather_code] || '🌤️';
+                document.getElementById('weatherDesc').textContent = weatherCodes[weatherData.current.weather_code] || 'Weather';
+
+                const forecastGrid = document.getElementById('forecastGrid');
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const forecastHtml = weatherData.daily.time.slice(0, 5).map((date, i) => {
+                    const d = new Date(date);
+                    const dayName = days[d.getDay()];
+                    const icon = weatherCodes[weatherData.daily.weather_code[i]] || '🌤️';
+                    return `<div style="text-align: center; padding: 16px; background: var(--bg); border-radius: 12px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">${dayName}</div>
+                        <div style="font-size: 2rem; margin: 8px 0;">${icon.split(' ')[0]}</div>
+                        <div style="font-size: 1.1rem; font-weight: 600;">${Math.round(weatherData.daily.temperature_2m_max[i])}°</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">${Math.round(weatherData.daily.temperature_2m_min[i])}°</div>
+                    </div>`;
+                }).join('');
+                forecastGrid.innerHTML = forecastHtml;
+
+                document.getElementById('weatherLoading').style.display = 'none';
+                document.getElementById('weatherContent').style.display = 'block';
+                document.getElementById('weatherError').style.display = 'none';
+            } catch (error) {
+                console.error('Weather error:', error);
+                document.getElementById('weatherLoading').style.display = 'none';
+                document.getElementById('weatherContent').style.display = 'none';
+                document.getElementById('weatherError').style.display = 'block';
+                document.getElementById('weatherError').innerHTML = '<div class="no-results-icon">⚠️</div><p>Could not fetch weather data. Please try again.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

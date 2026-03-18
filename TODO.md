@@ -1,0 +1,1 @@
+- [x] Run python manage.py seeddata
